@@ -1,0 +1,107 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "10"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"hello-world","namespace":"hello-world"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"hello-world"}},"template":{"metadata":{"labels":{"app":"hello-world"}},"spec":{"containers":[{"args":["echo 'package main; import (\"net/http\"; \"fmt\"); func main() { http.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) { fmt.Fprintln(w, \"Hello, World!\") }); http.HandleFunc(\"/test1\", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, \"This is /test1\") }); http.HandleFunc(\"/test2\", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, \"This is /test2\") }); http.HandleFunc(\"/test\", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, \"test\") }); http.ListenAndServe(\":8080\", nil) }' \u003e hello.go \u0026\u0026 go run hello.go\n"],"command":["/bin/sh","-c"],"image":"golang:1.21-alpine","name":"hello-world","ports":[{"containerPort":8080}]}]}}}}
+    creationTimestamp: "2025-06-09T10:18:45Z"
+    generation: 11
+    name: hello-world
+    namespace: hello-world
+    resourceVersion: "465746"
+    uid: 0f11dbfd-c33e-4cc7-8e27-0d6312d1db3f
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: hello-world
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-10T12:32:11+05:30"
+        creationTimestamp: null
+        labels:
+          app: hello-world
+      spec:
+        containers:
+        - args:
+          - |
+            echo 'package main; import ("net/http"; "fmt"); func main() { http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { fmt.Fprintln(w, "Hello, World!") }); http.HandleFunc("/test1", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "This is /test1") }); http.HandleFunc("/test2", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "This is /test2") }); http.HandleFunc("/test", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "test") }); http.ListenAndServe(":8080", nil) }' > hello.go && go run hello.go
+          command:
+          - /bin/sh
+          - -c
+          image: golang:1.21-alpine
+          imagePullPolicy: Always
+          name: hello-world
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2025-06-09T10:18:45Z"
+      lastUpdateTime: "2025-06-10T07:02:17Z"
+      message: ReplicaSet "hello-world-6d6d687595" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-08-30T19:12:58Z"
+      lastUpdateTime: "2025-08-30T19:12:58Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 11
+    readyReplicas: 2
+    replicas: 2
+    updatedReplicas: 2
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"hello-world","namespace":"hello-world"},"spec":{"ports":[{"port":80,"protocol":"TCP","targetPort":8080}],"selector":{"app":"hello-world"}}}
+    creationTimestamp: "2025-06-09T10:18:45Z"
+    name: hello-world
+    namespace: hello-world
+    resourceVersion: "85017"
+    uid: 3639c4b8-35bf-4825-bc77-1aa9ea566576
+  spec:
+    clusterIP: 10.97.181.245
+    clusterIPs:
+    - 10.97.181.245
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: hello-world
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
